@@ -5,7 +5,8 @@ import "./globals.css";
 import type { ShopAnalytics } from "@shopify/hydrogen";
 
 import { CartDrawer } from "./components/cart/CartDrawer";
-import { Navbar } from "./components/Navbar";
+import { Footer } from "./components/Footer";
+import { Header } from "./components/header/Header";
 import { Providers } from "./components/Providers";
 import { SetupNotice } from "./components/SetupNotice";
 import { cartHandlers } from "./lib/cart-handlers";
@@ -66,8 +67,9 @@ export default async function RootLayout({
       <body className="flex min-h-full flex-col">
         {shell ? (
           <Providers shop={shell.shop} initialCart={shell.initialCart}>
-            <Navbar />
+            <Header />
             <div className="flex flex-1 flex-col">{children}</div>
+            <Footer />
             <CartDrawer />
           </Providers>
         ) : (

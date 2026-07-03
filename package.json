@@ -8,7 +8,12 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit && gql.tada check",
-    "check:graphql": "gql.tada check"
+    "check:graphql": "gql.tada check",
+    "store:connect": "node scripts/store-setup/connect-store.mjs",
+    "store:setup": "node scripts/store-setup/setup-mega-menu.mjs",
+    "store:seed": "node scripts/store-setup/seed-mega-menu.mjs",
+    "store:setup:home": "node scripts/store-setup/setup-home-hero.mjs",
+    "store:seed:home": "node scripts/store-setup/seed-home-hero.mjs"
   },
   "dependencies": {
     "@shopify/hydrogen": "0.0.0-preview-0c3bff8-20260618001533",

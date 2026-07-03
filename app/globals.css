@@ -22,6 +22,44 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
+/* Home hero: a viewport-pinned slide deck. The document does NOT scroll while
+   the hero is active (body.hero-locked); slides move by transforming the inner
+   track. The JS controller in HeroDeck.tsx releases the lock at the last slide
+   so the footer scrolls natively. */
+.hero-viewport {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.hero-track {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero-slide {
+  height: 100dvh;
+}
+
+/* Scroll lock while the hero is pinned. Locking the document element (the real
+   scroller) is more reliable than locking <body> alone. */
+html.hero-locked,
+html.hero-locked body {
+  overflow: hidden;
+}
+
+/* Reduced motion: drop the pin entirely — slides stack and scroll natively. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-viewport {
+    height: auto;
+    overflow: visible;
+  }
+  .hero-track {
+    transition: none;
+    transform: none !important;
+  }
+}
+
 /* Cart drawer: slide-in dialog anchored to the right edge. */
 dialog#cart-drawer {
   position: fixed;
