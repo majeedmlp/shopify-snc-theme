@@ -31,7 +31,7 @@ function CartErrorBanner() {
   if (messages.length === 0 || errors.lastUpdatedAt <= dismissedAt) return null;
 
   return (
-    <div role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+    <div role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700">
       <div className="flex items-start justify-between gap-3">
         <ul className="space-y-1">
           {messages.map((message, index) => (
@@ -86,10 +86,10 @@ export function CartContents({ variant }: { variant: "page" | "drawer" }) {
       <div className="space-y-4" aria-busy="true">
         {[0, 1, 2].map((i) => (
           <div key={i} className="flex gap-4">
-            <div className="h-20 w-20 animate-pulse rounded-md bg-zinc-100 dark:bg-zinc-800" />
+            <div className="h-20 w-20 animate-pulse rounded-md bg-zinc-100" />
             <div className="flex-1 space-y-2 py-2">
-              <div className="h-4 w-1/2 animate-pulse rounded bg-zinc-100 dark:bg-zinc-800" />
-              <div className="h-4 w-1/4 animate-pulse rounded bg-zinc-100 dark:bg-zinc-800" />
+              <div className="h-4 w-1/2 animate-pulse rounded bg-zinc-100" />
+              <div className="h-4 w-1/4 animate-pulse rounded bg-zinc-100" />
             </div>
           </div>
         ))}
@@ -110,7 +110,7 @@ export function CartContents({ variant }: { variant: "page" | "drawer" }) {
     <div className={variant === "drawer" ? "flex h-full flex-col" : "grid gap-8 md:grid-cols-[1fr_20rem]"}>
       <div className={variant === "drawer" ? "flex-1 overflow-y-auto px-4" : ""}>
         <CartErrorBanner />
-        <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
+        <ul className="divide-y divide-zinc-200">
           {lines.map((line) => (
             <CartLineItem key={line.id} line={line} />
           ))}
@@ -120,8 +120,8 @@ export function CartContents({ variant }: { variant: "page" | "drawer" }) {
       <div
         className={
           variant === "drawer"
-            ? "space-y-4 border-t border-zinc-200 p-4 dark:border-zinc-800"
-            : "h-max space-y-4 rounded-lg border border-zinc-200 p-4 dark:border-zinc-800"
+            ? "space-y-4 border-t border-zinc-200 p-4"
+            : "h-max space-y-4 rounded-lg border border-zinc-200 p-4"
         }
       >
         <CartDiscounts />

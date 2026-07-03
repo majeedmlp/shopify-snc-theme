@@ -45,7 +45,7 @@ function VariantSelector({ product }: { product: ProductData }) {
                 "rounded-full border px-4 py-1.5 text-sm transition-colors";
               const stateClass = value.selected
                 ? "border-foreground bg-foreground text-background"
-                : "border-zinc-300 dark:border-zinc-700";
+                : "border-zinc-300";
 
               // Cross-product (combined listing) value → navigate, don't select.
               if (value.handle !== product.handle) {
@@ -109,7 +109,7 @@ function AddToCart({ product }: { product: ProductData }) {
           min={1}
           {...register("quantity", { defaultValue: 1 })}
           aria-label="Quantity"
-          className="w-16 rounded-md border border-zinc-300 bg-transparent px-3 py-2 text-sm dark:border-zinc-700"
+          className="w-16 rounded-md border border-zinc-300 bg-transparent px-3 py-2 text-sm"
         />
         <button
           type="submit"
@@ -172,7 +172,7 @@ export function ProductDetails({ product }: { product: ProductData }) {
       }}
     >
       <div className="grid gap-10 md:grid-cols-2">
-        <div className="aspect-square w-full overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-800">
+        <div className="aspect-square w-full overflow-hidden rounded-lg bg-zinc-100">
           {image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -197,7 +197,7 @@ export function ProductDetails({ product }: { product: ProductData }) {
 
           {product.descriptionHtml ? (
             <div
-              className="prose prose-sm max-w-none text-zinc-600 dark:prose-invert dark:text-zinc-400"
+              className="prose prose-sm max-w-none text-zinc-600"
               dangerouslySetInnerHTML={{ __html: product.descriptionHtml }}
             />
           ) : null}

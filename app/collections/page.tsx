@@ -41,9 +41,9 @@ export default async function CollectionsPage() {
             <li key={collection.id}>
               <Link
                 href={`/collections/${collection.handle}`}
-                className="group flex flex-col gap-2 rounded-lg border border-zinc-200 p-3 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
+                className="group flex flex-col gap-2 rounded-lg border border-zinc-200 p-3 transition-colors hover:border-zinc-400"
               >
-                <div className="aspect-video w-full overflow-hidden rounded-md bg-zinc-100 dark:bg-zinc-800">
+                <div className="aspect-video w-full overflow-hidden rounded-md bg-zinc-100">
                   {collection.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img

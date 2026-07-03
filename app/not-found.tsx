@@ -26,7 +26,7 @@ export default async function NotFound() {
   return (
     <main className="mx-auto flex max-w-2xl flex-1 flex-col items-center justify-center gap-4 px-6 py-24 text-center">
       <h1 className="text-4xl font-semibold tracking-tight">404</h1>
-      <p className="text-zinc-600 dark:text-zinc-400">
+      <p className="text-zinc-600">
         We couldn&apos;t find the page you were looking for.
       </p>
       <Link

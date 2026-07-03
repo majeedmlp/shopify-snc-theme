@@ -24,7 +24,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
 
   return (
     <li className="flex gap-4 py-4">
-      <div className="h-20 w-20 shrink-0 overflow-hidden rounded-md bg-zinc-100 dark:bg-zinc-800">
+      <div className="h-20 w-20 shrink-0 overflow-hidden rounded-md bg-zinc-100">
         {image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -60,7 +60,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
         <form {...formProps()} className="mt-1 flex items-center gap-2">
           <button {...register("set")} className="hidden" aria-hidden="true" tabIndex={-1} />
           <input type="hidden" {...register("lineId", { value: line.id })} />
-          <div className="flex items-center rounded-md border border-zinc-300 dark:border-zinc-700">
+          <div className="flex items-center rounded-md border border-zinc-300">
             <button
               type="submit"
               {...register("decrease")}
@@ -73,7 +73,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
               {...register("quantity", { value: line.quantity, interactive: true })}
               aria-label="Quantity"
               aria-invalid={errorMessage ? true : undefined}
-              className={`w-10 border-x border-zinc-300 bg-transparent py-1 text-center text-sm dark:border-zinc-700 ${pendingClass}`}
+              className={`w-10 border-x border-zinc-300 bg-transparent py-1 text-center text-sm ${pendingClass}`}
             />
             <button
               type="submit"
@@ -87,7 +87,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
           <button
             type="submit"
             {...register("remove")}
-            className="text-xs text-zinc-500 underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100"
+            className="text-xs text-zinc-500 underline underline-offset-2 hover:text-zinc-900"
           >
             Remove
           </button>

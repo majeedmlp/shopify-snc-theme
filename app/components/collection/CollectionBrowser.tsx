@@ -127,7 +127,7 @@ function ActiveFilterChips({
             <Link
               href={href}
               scroll={false}
-              className="inline-flex items-center gap-1 rounded-full border border-zinc-300 px-3 py-1 text-xs dark:border-zinc-700"
+              className="inline-flex items-center gap-1 rounded-full border border-zinc-300 px-3 py-1 text-xs"
             >
               Remove filter ✕
             </Link>
@@ -168,7 +168,7 @@ function BrowserContent({
             name="sort_by"
             defaultValue={currentSortValue(state)}
             onChange={requestFormSubmit}
-            className="rounded-md border border-zinc-300 bg-transparent px-2 py-1 text-sm dark:border-zinc-700"
+            className="rounded-md border border-zinc-300 bg-transparent px-2 py-1 text-sm"
           >
             {sortOptions.map((option) => (
               <option key={option.label} value={option.value}>

@@ -47,12 +47,12 @@ export function CartDiscounts() {
         <input
           {...register("discountCode", { defaultValue: "" })}
           placeholder="Discount code"
-          className="min-w-0 flex-1 rounded-md border border-zinc-300 bg-transparent px-3 py-1.5 text-sm dark:border-zinc-700"
+          className="min-w-0 flex-1 rounded-md border border-zinc-300 bg-transparent px-3 py-1.5 text-sm"
         />
         <button
           type="submit"
           {...register("discount-apply")}
-          className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm dark:border-zinc-700"
+          className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm"
         >
           Apply
         </button>

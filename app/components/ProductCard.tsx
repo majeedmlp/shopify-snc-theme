@@ -14,9 +14,9 @@ export function ProductCard({ product }: { product: ProductCardData }) {
   return (
     <Link
       href={`/products/${product.handle}`}
-      className="group flex flex-col gap-2 rounded-lg border border-zinc-200 p-3 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
+      className="group flex flex-col gap-2 rounded-lg border border-zinc-200 p-3 transition-colors hover:border-zinc-400"
     >
-      <div className="aspect-square w-full overflow-hidden rounded-md bg-zinc-100 dark:bg-zinc-800">
+      <div className="aspect-square w-full overflow-hidden rounded-md bg-zinc-100">
         {product.featuredImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -27,7 +27,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         ) : null}
       </div>
       <h3 className="text-sm font-medium">{product.title}</h3>
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="text-sm text-zinc-600">
         {formatPrice(product.priceRange.minVariantPrice)}
       </p>
     </Link>

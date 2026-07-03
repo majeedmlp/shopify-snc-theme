@@ -31,26 +31,26 @@ function AccountSetupNotice() {
       <h1 className="text-3xl font-semibold tracking-tight">
         Customer accounts aren&apos;t configured yet
       </h1>
-      <p className="text-zinc-600 dark:text-zinc-400">
+      <p className="text-zinc-600">
         To let shoppers sign in, this storefront needs New Customer Accounts
         credentials from your Shopify admin.
       </p>
-      <ol className="list-decimal space-y-2 pl-5 text-sm text-zinc-700 dark:text-zinc-300">
+      <ol className="list-decimal space-y-2 pl-5 text-sm text-zinc-700">
         <li>
           In Shopify admin, open the Headless (or Hydrogen) sales channel and
           find the <strong>Customer Account API</strong> credentials.
         </li>
         <li>
-          Add <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">/account/authorize</code>{" "}
+          Add <code className="rounded bg-zinc-100 px-1">/account/authorize</code>{" "}
           as a Callback URI and your site root as a Logout URI.
         </li>
         <li>
           Set{" "}
-          <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">CUSTOMER_ACCOUNT_API_CLIENT_ID</code>,{" "}
-          <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">CUSTOMER_ACCOUNT_API_CLIENT_SECRET</code>,
+          <code className="rounded bg-zinc-100 px-1">CUSTOMER_ACCOUNT_API_CLIENT_ID</code>,{" "}
+          <code className="rounded bg-zinc-100 px-1">CUSTOMER_ACCOUNT_API_CLIENT_SECRET</code>,
           and{" "}
-          <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">CUSTOMER_ACCOUNT_SESSION_SECRET</code>{" "}
-          in <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">.env.local</code>, then restart the
+          <code className="rounded bg-zinc-100 px-1">CUSTOMER_ACCOUNT_SESSION_SECRET</code>{" "}
+          in <code className="rounded bg-zinc-100 px-1">.env.local</code>, then restart the
           dev server.
         </li>
       </ol>
@@ -119,7 +119,7 @@ export default async function AccountPage() {
         </a>
       </div>
 
-      <section className="mb-10 rounded-lg border border-zinc-200 p-5 dark:border-zinc-800">
+      <section className="mb-10 rounded-lg border border-zinc-200 p-5">
         <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500">
           Profile
         </h2>
@@ -156,7 +156,7 @@ export default async function AccountPage() {
             {orders.map((order) => (
               <li
                 key={order.id}
-                className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800"
+                className="rounded-lg border border-zinc-200 p-4"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-medium">{order.name}</span>
@@ -164,10 +164,10 @@ export default async function AccountPage() {
                     {formatDate(order.processedAt)}
                   </span>
                 </div>
-                <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-sm text-zinc-600">
                   <span>{formatPrice(order.totalPrice)}</span>
                   {order.financialStatus ? (
-                    <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs uppercase tracking-wide dark:bg-zinc-800">
+                    <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs uppercase tracking-wide">
                       {order.financialStatus.toLowerCase()}
                     </span>
                   ) : null}

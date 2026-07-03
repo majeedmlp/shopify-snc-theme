@@ -28,7 +28,7 @@ export function CartNote() {
         {...register("note", { value: draft })}
         onChange={(event) => setDraft(event.currentTarget.value)}
         rows={2}
-        className="w-full rounded-md border border-zinc-300 bg-transparent px-3 py-1.5 text-sm dark:border-zinc-700"
+        className="w-full rounded-md border border-zinc-300 bg-transparent px-3 py-1.5 text-sm"
       />
       <button
         type="submit"
